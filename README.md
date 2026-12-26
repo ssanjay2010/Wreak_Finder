@@ -53,9 +53,8 @@ Gateway (ARIES v2, ESP32, GPS, OLED, misc): about Rs 2300. No training dataset i
 - Accuracy, alert delay and false alarm rate are not yet measured.
 - Limits: accelerometer at +/-2 g; placeholder coordinates without GPS fix; hit-and-run movement simulated; the vehicle sketch itself does not send SMS or write to the cloud; the backend has no SMS or call sending service (the dashboard only displays status flags); cancel does not recall a sent message.
 
-## 7. Demo and pitch links
-- Demo video: PASTE_VIDEO_LINK
-- Pitch deck: PASTE_DECK_LINK
+## 7. Demo links
+- Demo video: https://drive.google.com/drive/folders/1586qH98B0AVyQr5ojU7N3FzQ1m6ALThl?usp=sharing
 
 ## 8. Team
 Team LifeGuard AI: Sanjay S, Renitta Infantshia F, Someash T.
