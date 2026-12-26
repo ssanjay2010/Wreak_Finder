@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VEGATHON Control Center</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- PDF generator used only when the user clicks Download PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<header class="top-header">
+    <div>
+        <h1>🚨 VEGATHON CONTROL CENTER</h1>
+        <p>Vehicle Safety & Emergency Response System</p>
+    </div>
+
+    <div class="system-online">
+        <span class="online-dot"></span>
+        <div>
+            <strong>SYSTEM ONLINE</strong>
+            <small id="current-time">--</small>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <section class="dashboard-grid top-stats">
+
+        <div class="stat-card blue-accent">
+            <div class="stat-icon">🚗</div>
+            <div>
+                <span>Vehicles</span>
+                <strong id="vehicle-count">0</strong>
+                <small>Live on Road</small>
+            </div>
+        </div>
+
+        <div class="stat-card red-accent">
+            <div class="stat-icon">🚨</div>
+            <div>
+                <span>Active Accidents</span>
+                <strong id="accident-count">0</strong>
+                <small>Under Analysis</small>
+            </div>
+        </div>
+
+        <div class="stat-card amber-accent">
+            <div class="stat-icon">📡</div>
+            <div>
+                <span>Alerts</span>
+                <strong id="alert-count">0</strong>
+                <small>Recent Events</small>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="status-strip">
+        <span>☁️ <strong>Cloud:</strong> <b id="firebase-status">Connecting...</b></span>
+        <span>🔌 <strong>Backend:</strong> <b id="backend-status">READY</b></span>
+        <span>📍 <strong>GPS:</strong> <b id="gps-status">LIVE DATA</b></span>
+        <span>📞 <strong>Communication:</strong> <b>SMS + CALL READY</b></span>
+    </section>
+
+    <section class="main-layout">
+
+        <div class="left-column">
+
+            <section id="vehicle-monitor" class="panel">
+                <div class="section-title">
+                    <h2>🚗 LIVE VEHICLE MONITOR</h2>
+                    <span class="live-label"><i></i> Realtime Data from Firebase</span>
+                </div>
+
+                <div id="vehicle-cards">
+                    Loading vehicle data...
+                </div>
+            </section>
+
+            <section class="panel map-panel">
+                <div class="section-title map-title">
+                    <h2>🗺️ LIVE ACCIDENT LOCATION</h2>
+                    <div class="map-legend">
+                        <span><i class="legend-dot victim"></i> VEGA_001 (Victim)</span>
+                        <span><i class="legend-dot atfault"></i> VEHICLE_B (Probable At-Fault)</span>
+                        <span><i class="legend-dot third"></i> ESP32_001 (Third Party)</span>
+                        <span><i class="legend-dot accident"></i> Accident</span>
+                    </div>
+                </div>
+
+                <div id="map"></div>
+            </section>
+
+            <section class="panel event-panel">
+                <div class="section-title">
+                    <h2>📋 LIVE EVENT STREAM</h2>
+                    <span class="live-label"><i></i> System Events (Realtime)</span>
+                </div>
+                <div id="event-stream">
+                    <div class="empty-event">Waiting for system events...</div>
+                </div>
+            </section>
+
+        </div>
+
+        <aside class="right-column">
+
+            <section class="panel report-panel">
+
+                <div class="section-title">
+                    <div>
+                        <h2>📄 ACCIDENT RECONSTRUCTION REPORT</h2>
+                        <small>Auto-Generated Analysis</small>
+                    </div>
+                    <span id="report-status" class="status-badge">WAITING</span>
+                </div>
+
+                <div id="report-content">
+                    <div class="report-placeholder">
+                        <div>📄</div>
+                        <strong>No accident report generated yet</strong>
+                        <span>The report will use the latest vehicle, accident and evidence data.</span>
+                    </div>
+                </div>
+
+                <div class="report-actions">
+                    <button id="generate-report-btn" class="btn btn-primary">
+                        📄 Generate Report
+                    </button>
+
+                    <button id="download-report-btn" class="btn btn-success" disabled>
+                        ⬇️ Download PDF
+                    </button>
+                </div>
+
+                <p class="report-note">
+                    ⓘ Report includes vehicle data, available evidence and fault assessment.
+                    “Probable at-fault” is an analytical classification, not a legal determination.
+                </p>
+
+            </section>
+
+            <section class="panel emergency-panel">
+                <h2>🚑 EMERGENCY RESPONSE</h2>
+
+                <div id="hospital-info">
+                    🏥 Waiting for accident location...
+                </div>
+
+                <div id="police-info">
+                    👮 Waiting for accident location...
+                </div>
+
+                <div id="ambulance-status">
+                    🚑 Ambulance Intimation: WAITING
+                </div>
+
+                <div id="patrol-status">
+                    🚔 Local Patrol Intimation: WAITING
+                </div>
+            </section>
+
+        </aside>
+
+    </section>
+
+</main>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
